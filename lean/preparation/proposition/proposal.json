@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p>2$ be real and let $n\\ge r\\ge 2$ be integers. Let $A=(a_{ij})$ be an $n\\times n$ complex matrix with $\\|A\\|_{\\max}=\\max_{i,j}|a_{ij}|\\le 1$. Suppose the common row and column index set admits a partition into $r$ nonempty parts such that $a_{ij}=0$ whenever $i$ and $j$ lie in the same part.\n\nThe conjecture asserts that\n$$\n\\|A\\|_p\\le \\|T_r(n)\\|_p,\n$$",
+      "id": "universal-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (p : ℝ), 2 < p → ∀ (n r : ℕ), 2 ≤ r → r ≤ n →\n    ∀ A : Matrix (Fin n) (Fin n) ℂ,\n      (∀ i j, ‖A i j‖ ≤ 1) → rPartite r A →\n        schattenNorm p A ≤ schattenNorm p (turanMatrix n r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with equality if and only if the entrywise modulus matrix $(|a_{ij}|)$ is an adjacency matrix of $T_r(n)$.",
+      "id": "equality-criterion",
+      "lean_fragment": "(schattenNorm p A = schattenNorm p (turanMatrix n r) ↔ isTuranModulus r A)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-949429cf4d596f740b78763012cee03ac4688682",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the inequality and both implications of the equality characterization for arbitrary real p > 2, admissible sizes, and a single partition of the common matrix index set.",
+      "credit": "Vladimir Nikiforov posed Conjecture 4.42 in arXiv:1510.02850v2. TrureTuring contributors are credited separately for the later Lean refutation of the full assertion.",
+      "motivation": "Nikiforov asks whether the Turán graph maximizes the Schatten p-norm of entrywise bounded complex multipartite matrices and whether entry magnitudes characterize equality.",
+      "statement": "Let $p>2$ be real and let $n\\ge r\\ge 2$ be integers. Let $A=(a_{ij})$ be an $n\\times n$ complex matrix with $\\|A\\|_{\\max}=\\max_{i,j}|a_{ij}|\\le 1$. Suppose the common row and column index set admits a partition into $r$ nonempty parts such that $a_{ij}=0$ whenever $i$ and $j$ lie in the same part.\n\nThe conjecture asserts that\n$$\n\\|A\\|_p\\le \\|T_r(n)\\|_p,\n$$\nwith equality if and only if the entrywise modulus matrix $(|a_{ij}|)$ is an adjacency matrix of $T_r(n)$.",
+      "title": "Nikiforov’s Conjecture 4.42 on Schatten norms of multipartite complex matrices"
+    },
+    "zh": {
+      "contribution": "目标对实数 p > 2、允许的尺寸和具有共用指标集划分的复矩阵，形式化范数上界及等号条件的两个方向。",
+      "credit": "弗拉基米尔·尼基福罗夫在 arXiv:1510.02850v2 提出猜想 4.42。其后对完整命题的 Lean 否证归于 TrureTuring 贡献者。",
+      "motivation": "尼基福罗夫询问 Turán 图是否在逐项模长有界的复多部矩阵中取得最大的 Schatten p 范数，以及逐项模长能否刻画等号。",
+      "statement": "设实数 $p>2$，整数 $n\\ge r\\ge 2$。设 $A=(a_{ij})$ 是 $n\\times n$ 复矩阵，且 $\\|A\\|_{\\max}=\\max_{i,j}|a_{ij}|\\le 1$。假设行与列共用的指标集可以划分为 $r$ 个非空部分，只要 $i,j$ 属于同一部分，就有 $a_{ij}=0$。\n\n猜想断言\n$$\n\\|A\\|_p\\le \\|T_r(n)\\|_p,\n$$\n且等号成立当且仅当逐项取模所得的矩阵 $(|a_{ij}|)$ 是 $T_r(n)$ 的一个邻接矩阵。",
+      "title": "尼基福罗夫关于多部复矩阵 Schatten 范数的猜想 4.42"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-165528-9497-NikiforovConjecture442SchattenMultipartiteComplexMatrices",
+  "review_scope": {
+    "boundary_cases": "The source and Lean retain r = 2, n = r, and entries of modulus one. The exponent lower endpoint is open in both formulations.",
+    "correspondence": {
+      "conclusion": "The target conjoins the Schatten upper bound against the Turán adjacency matrix with the biconditional between equality and the Turán entrywise modulus.",
+      "correspondence": "The English decoded statement and assumptions are verbatim in the frozen README. The decoded Chinese fields express the same hypotheses, inequality, and equivalence. Both source clauses have verbatim README excerpts and target fragments.",
+      "definitions": "Sections 1.1 and 1.3 define the max norm and Schatten norm. Definition 2.15 gives zero blocks from one index partition. Section 4.5 defines the balanced Turán graph.",
+      "hypotheses": "The real exponent satisfies 2 < p, natural sizes satisfy 2 ≤ r ≤ n, and A is square over ℂ. Each entry has modulus at most one and a single surjective coloring forces all same-part entries to vanish.",
+      "reviewer": "site-review-tgyGbA0c3wwXM4CtR6grmJVkaRxspI5Y5uFyt5RuB-0",
+      "scope": "The target covers the complete complex-matrix conjecture. The cited TrureTuring result refutes the conjunction at p = 6 and n = r = 3 through the implication from Turán modulus to equality. The isolated bound and the converse remain outside that result.",
+      "source_statement": "The frozen statement corresponds to Conjecture 4.42 in §4.5.1 on printed and PDF page 48 of arXiv:1510.02850v2. The paragraph immediately above also specifies p > 2 for r-partite matrices."
+    },
+    "dependencies": "The frozen target imports Mathlib for Euclidean linear maps, singular values, real powers, and the Turán adjacency matrix. The separate citation proof imports the pinned TrureTuring refutation.",
+    "domains": "The target quantifies over real p > 2, natural n ≥ r ≥ 2, and square complex matrices on Fin n. These size inequalities give the same integer range as the source.",
+    "nonvacuity": "For every allowed n and r a surjection Fin n → Fin r exists, and the zero matrix satisfies its zero-block and entry-bound requirements. The fixed refutation also supplies a nonzero admissible witness.",
+    "preparer": "site-publication-949429cf4d596f740b78763012cee03ac4688682",
+    "reviewer": "site-review-tgyGbA0c3wwXM4CtR6grmJVkaRxspI5Y5uFyt5RuB-0",
+    "source_sha256": "d5b55bedefb29028a072e8f887d19aed4ecc7dcf4155d20546705ef90e3ce253",
+    "target_digest": "b68ab67948119ed87cb647f441ffa6888c02a295eaec0ab16a7daa0431a3e53e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vladimir Nikiforov"
+    ],
+    "locator": "Conjecture 4.42, §4.5.1, printed and PDF p. 48. The preceding sentence specifies the range p > 2 for r-partite matrices.",
+    "path": "README.md",
+    "prior_credit": "Vladimir Nikiforov posed the conjecture. TrureTuring contributors supplied a Lean refutation of the full assertion in D5.S3.Quantum.Schatten.NikiforovConjecture442Refutation.result.",
+    "revision": "949429cf4d596f740b78763012cee03ac4688682",
+    "sha256": "d5b55bedefb29028a072e8f887d19aed4ecc7dcf4155d20546705ef90e3ce253"
+  },
+  "source_digest": "d5b55bedefb29028a072e8f887d19aed4ecc7dcf4155d20546705ef90e3ce253",
+  "sources": {
+    "README.md": {
+      "sha256": "d5b55bedefb29028a072e8f887d19aed4ecc7dcf4155d20546705ef90e3ce253"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\nimport Mathlib.Analysis.InnerProductSpace.SingularValues\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Combinatorics.SimpleGraph.AdjMatrix\nimport Mathlib.Combinatorics.SimpleGraph.Extremal.Turan\n\nopen scoped BigOperators\n\n/-- The sum of real powers of the nonzero singular values, with multiplicity. -/\nnoncomputable def NikiforovConjecture442.schattenPow {n : ℕ}\n    (p : ℝ) (A : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  ∑ i ∈ (Matrix.toEuclideanLin A).singularValues.support,\n    ((Matrix.toEuclideanLin A).singularValues i) ^ p\n\n/-- The Schatten norm for the positive real exponents used in the conjecture. -/\nnoncomputable def NikiforovConjecture442.schattenNorm {n : ℕ}\n    (p : ℝ) (A : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  NikiforovConjecture442.schattenPow p A ^ (1 / p)\n\n/-- Nonempty parts partition the shared row and column index set. -/\ndef NikiforovConjecture442.rPartite {n : ℕ}\n    (r : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ∃ c : Fin n → Fin r, Function.Surjective c ∧ ∀ i j, c i = c j → A i j = 0\n\n/-- The complex adjacency matrix of the balanced Turán graph. -/\nnoncomputable def NikiforovConjecture442.turanMatrix (n r : ℕ) : Matrix (Fin n) (Fin n) ℂ :=\n  (SimpleGraph.turanGraph n r).adjMatrix ℂ\n\n/-- One permutation relabels both indices of the Turán adjacency matrix. -/\ndef NikiforovConjecture442.isTuranModulus {n : ℕ}\n    (r : ℕ) (A : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ∃ e : Equiv.Perm (Fin n), ∀ i j,\n    (‖A i j‖ : ℂ) = NikiforovConjecture442.turanMatrix n r (e i) (e j)\n\nopen NikiforovConjecture442\n\n/-- Nikiforov's Conjecture 4.42, including both directions of the equality criterion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℝ), 2 < p → ∀ (n r : ℕ), 2 ≤ r → r ≤ n →\n    ∀ A : Matrix (Fin n) (Fin n) ℂ,\n      (∀ i j, ‖A i j‖ ≤ 1) → rPartite r A →\n        schattenNorm p A ≤ schattenNorm p (turanMatrix n r) ∧\n          (schattenNorm p A = schattenNorm p (turanMatrix n r) ↔ isTuranModulus r A)\n",
+    "state": "preparing",
+    "target_digest": "b68ab67948119ed87cb647f441ffa6888c02a295eaec0ab16a7daa0431a3e53e"
+  },
+  "target_id": "proposition"
+}

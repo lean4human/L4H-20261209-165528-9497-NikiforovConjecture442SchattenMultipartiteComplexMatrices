@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean includes r = 2, n = r, and the entrywise endpoint of modulus one. It excludes p = 2 as the source does and allows n indivisible by r by using the balanced graph.",
+      "clause": "universal-bound",
+      "conclusion": "The first conjunct compares the Schatten p-norm of A with the Schatten p-norm of the complex adjacency matrix of T_r(n), in the source direction ≤.",
+      "definitions": "The finite support sum of singular values to the pth power, raised to 1/p, is Definition 1.4 because zero singular values contribute zero at positive p. The comparison matrix is the adjacency of the balanced Turán graph defined on page 45.",
+      "dependencies": "The Schatten definition uses Mathlib singular values of the matrix linear map and real powers. The comparison uses Mathlib’s Turán graph on Fin n and its adjacency matrix over ℂ.",
+      "hypotheses": "The universal entrywise inequality is equivalent to the finite maximum of entry moduli being at most one. The fibers of the surjective coloring provide exactly r nonempty parts of the common index set, each with a zero diagonal block.",
+      "nonvacuity": "For each n ≥ r ≥ 2, a surjection from Fin n to Fin r exists. Taking the zero matrix then gives an admissible matrix for every allowed p, n, and r.",
+      "quantifiers": "The source quantifies over real p > 2, integers n ≥ r ≥ 2, and any n by n complex matrix. Lean universally binds p : ℝ, n and r : ℕ in that range, and every matrix on Fin n over ℂ.",
+      "scope_and_credit": "The upper bound is the first part of Vladimir Nikiforov’s Conjecture 4.42. TrureTuring’s later refutation concerns the complete conjunction through its equality criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality condition extends to the included endpoints r = 2 and r = n and to balanced part sizes that differ by one. The permutation acts on both index axes in all cases.",
+      "clause": "equality-criterion",
+      "conclusion": "The Lean ↔ requires that norm equality imply Turán entrywise modulus and that Turán entrywise modulus imply norm equality. This is the source’s if and only if.",
+      "definitions": "The modulus condition compares the complex coercion of each real entry modulus with the Turán adjacency after applying the same permutation to row and column indices. This expresses an adjacency matrix of the balanced graph in arbitrary common labels.",
+      "dependencies": "The biconditional uses the same Schatten norm and Turán adjacency as the bound. The modulus test depends on complex entry norms, coercion to ℂ, and Equiv.Perm of Fin n.",
+      "hypotheses": "The biconditional is conditional on the same range, bounded entries, and common partition as the norm bound. The matrix domain includes all complex matrices satisfying those hypotheses.",
+      "nonvacuity": "The Turán adjacency itself realizes equality and its own modulus condition for every allowed size. The upstream p = 6, n = r = 3 matrix also meets the premises and has the same modulus but unequal norm.",
+      "quantifiers": "The biconditional lies under the same universal p, n, r and A binders as the inequality. Its modulus side existentially quantifies a single permutation of the vertices and compares every entry.",
+      "scope_and_credit": "Nikiforov posed the two implications together. The cited TrureTuring declaration disproves the full conjecture by refuting the implication from Turán modulus to equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ffe38c8a1bc6431b5b7925691e171ef753fcc1c5adcaaf863896bd99bfd09931",
+  "repository": "lean4human/L4H-20261209-165528-9497-NikiforovConjecture442SchattenMultipartiteComplexMatrices",
+  "reviewer_operation": "site-review-tgyGbA0c3wwXM4CtR6grmJVkaRxspI5Y5uFyt5RuB-0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Target account for the complete statement on page 48, including its real exponent, all allowed matrix sizes, max norm and shared partition hypotheses, balanced Turán comparison, and both directions of the entrywise-modulus equality test. The definitions match pages 3–6, 15, and 45. The original conjecture and subsequent refutation carry separate credits.",
+  "source_digest": "d5b55bedefb29028a072e8f887d19aed4ecc7dcf4155d20546705ef90e3ce253",
+  "target_id": "proposition"
+}
