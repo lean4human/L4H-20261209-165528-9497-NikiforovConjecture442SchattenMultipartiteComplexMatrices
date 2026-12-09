@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-165528-9497-NikiforovConjecture442SchattenMultipartiteComplexMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p>2$ be real and let $n\\ge r\\ge 2$ be integers. Let $A=(a_{ij})$ be an $n\\times n$ complex matrix with $\\|A\\|_{\\max}=\\max_{i,j}|a_{ij}|\\le 1$. Suppose the common row and column index set admits a partition into $r$ nonempty parts such that $a_{ij}=0$ whenever $i$ and $j$ lie in the same part.\n\nThe conjecture asserts that\n$$\n\\|A\\|_p\\le \\|T_r(n)\\|_p,\n$$\nwith equality if and only if the entrywise modulus matrix $(|a_{ij}|)$ is an adjacency matrix of $T_r(n)$.",
+          "title": "Nikiforov’s Conjecture 4.42 on Schatten norms of multipartite complex matrices",
+          "value": "The conjecture would extend the Turán graph’s extremal role from the Frobenius norm to higher Schatten norms on bounded complex matrices. Its equality criterion asks whether the pattern of entry magnitudes alone characterizes the matrices attaining the proposed bound."
+        },
+        "zh": {
+          "statement": "设实数 $p>2$，整数 $n\\ge r\\ge 2$。设 $A=(a_{ij})$ 是 $n\\times n$ 复矩阵，且 $\\|A\\|_{\\max}=\\max_{i,j}|a_{ij}|\\le 1$。假设行与列共用的指标集可以划分为 $r$ 个非空部分，只要 $i,j$ 属于同一部分，就有 $a_{ij}=0$。\n\n猜想断言\n$$\n\\|A\\|_p\\le \\|T_r(n)\\|_p,\n$$\n且等号成立当且仅当逐项取模所得的矩阵 $(|a_{ij}|)$ 是 $T_r(n)$ 的一个邻接矩阵。",
+          "title": "尼基福罗夫关于多部复矩阵 Schatten 范数的猜想 4.42",
+          "value": "这项猜想试图把 Turán 图对 Frobenius 范数的极值性质推广到元素有界的复矩阵及更高指数的 Schatten 范数。其等号条件询问，逐项模长能否刻画达到所猜上界的矩阵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vladimir Nikiforov"
+        ],
+        "locator": "Conjecture 4.42, §4.5.1, printed and PDF p. 48. The preceding sentence specifies the range p > 2 for r-partite matrices.",
+        "path": "README.md",
+        "prior_credit": "Vladimir Nikiforov posed the conjecture. TrureTuring contributors supplied a Lean refutation of the full assertion in D5.S3.Quantum.Schatten.NikiforovConjecture442Refutation.result.",
+        "revision": "949429cf4d596f740b78763012cee03ac4688682",
+        "sha256": "d5b55bedefb29028a072e8f887d19aed4ecc7dcf4155d20546705ef90e3ce253"
+      },
+      "state": "preparing",
+      "target_digest": "b68ab67948119ed87cb647f441ffa6888c02a295eaec0ab16a7daa0431a3e53e"
+    }
+  }
 }
